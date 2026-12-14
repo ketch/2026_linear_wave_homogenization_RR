@@ -4,7 +4,6 @@ Output: output/E3_longtime.log, figures/fig_longtime.pdf, fig_unprepared.pdf,
 fig_snapshot.pdf, and output/E3_errors.npz."""
 import numpy as np
 import matplotlib.pyplot as plt
-from mpl_toolkits.axes_grid1.inset_locator import inset_axes, mark_inset
 
 import common, media, longtime as LT, bloch
 
@@ -123,21 +122,19 @@ print('\nSnapshot: eps=%g, t=%g, domain length %.1f, %d modes' % (eps, T, Ds, J)
 for N in NS:
     print('  N=%d: max |u~ - u_bar| in window = %.2e (max |u_bar| = %.2e)'
           % (N, np.max(np.abs(prof[N] - prof['ex'])), np.max(np.abs(prof['ex']))))
-fig, ax = plt.subplots(figsize=(7.2, 2.6))
+fig, (ax, axe) = plt.subplots(2, 1, figsize=(7.2, 3.3), sharex=True,
+                              gridspec_kw={'height_ratios': [1.6, 1]})
 ax.plot(x, prof['ex'], color=common.INK, lw=3, alpha=0.3, label='heterogeneous (cell average)')
 for N in NS:
     ax.plot(x, prof[N], color=common.NCOL[N], ls=common.NLS[N], lw=1.2, label='stable, $N=%d$' % N)
-ax.set_xlabel('$x$'); ax.set_ylabel(r'$\overline{u}$'); ax.grid(True, axis='y')
-ax.set_xlim(x[0], x[-1]); ax.set_ylim(-0.2, 0.62); ax.legend(fontsize=7, loc='upper left')
-axin = inset_axes(ax, width='30%', height='42%', loc='upper center', borderpad=0.6)
-zw = (med.c0*T - 30, med.c0*T - 20)
-m = (x > zw[0]) & (x < zw[1])
-axin.plot(x[m], prof['ex'][m], color=common.INK, lw=3, alpha=0.3)
+ax.set_ylabel(r'$\overline{u}$, $\tilde u$'); ax.grid(True, axis='y')
+ax.set_xlim(x[0], x[-1]); ax.legend(fontsize=7, loc='upper left')
+ax.set_title('(a) Solutions')
 for N in NS:
-    axin.plot(x[m], prof[N][m], color=common.NCOL[N], ls=common.NLS[N], lw=1.0)
-lo, hi_ = prof['ex'][m].min(), prof['ex'][m].max()
-axin.set_xlim(*zw); axin.set_ylim(lo - 0.15*(hi_ - lo), hi_ + 0.15*(hi_ - lo))
-axin.tick_params(labelsize=6)
-mark_inset(ax, axin, loc1=3, loc2=4, fc='none', ec='#b0afaa', lw=0.6)
+    axe.semilogy(x, np.abs(prof[N] - prof['ex']), color=common.NCOL[N], ls=common.NLS[N], lw=1.0,
+                 label='$N=%d$' % N)
+axe.set_xlabel('$x$'); axe.set_ylabel(r'$|\tilde u-\overline{u}|$')
+axe.set_ylim(1e-8, 1); axe.grid(True, which='major', axis='y')
+axe.set_title(r'(b) Errors')
 fig.tight_layout()
 common.savefig(fig, 'fig_snapshot')

@@ -26,8 +26,9 @@ The `output/` folder is not under version control.
 | script | experiment | output | time |
 |---|---|---|---|
 | `exp_coefficients.py` | E1: r_1..r_4, explicit formula vs. Bloch | `E1_coefficients.log`, `E1_table.tex` | seconds |
-| `exp_dispersion.py smooth` (and `layers`) | E2: phase speed, error of the stable systems, growth rates of the truncated systems | `fig_dispersion_<medium>` | seconds |
-| `exp_longtime.py` | E3: error vs. eps^(N+2) t for four eps (prepared data); E6: unprepared data; E4: snapshot | `fig_longtime`, `fig_unprepared`, `fig_snapshot` | a few minutes |
+| `exp_dispersion.py smooth` (and `layers`) | E2: phase speed and error of the stable systems | `fig_dispersion_<medium>` | seconds |
+| `exp_growth.py` | E2b: growth rates of the truncated homogenized equations, smooth and two-layer media | `fig_growth` | seconds |
+| `exp_longtime.py` | E3: error vs. eps^(N+2) t for four eps (prepared data); E6: unprepared data; E4: snapshot | `fig_longtime`, `fig_unprepared`, `fig_snapshot` | about 30 s |
 | `exp_stress.py` | E5: recovering the average stress with T_N | `fig_stress` | seconds |
 | `exp_ap.py` | E7: the benchmark of Abdulle & Pouchon in their setting and error measure | `fig_ap` | about a minute |
 
