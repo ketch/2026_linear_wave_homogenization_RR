@@ -1,0 +1,6 @@
+literature/
+manuscript/
+*.bib
+*.tex
+__pycache__/
+section5/output/
